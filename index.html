@@ -25,11 +25,11 @@
   --radius-sm: 10px;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;font-size:16px}
+html{scroll-behavior:smooth;font-size:13px;scroll-padding-top:90px}
 body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--white);color:var(--hof);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 
 /* NAVBAR */
-.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:rgba(255,255,255,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--arches);transition:box-shadow .3s}
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;min-height:72px;height:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 48px;background:rgba(255,255,255,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--arches);transition:box-shadow .3s}
 .navbar.scrolled{box-shadow:var(--shadow-sm)}
 .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
 .logo-icon{width:36px;height:36px;background:var(--rausch);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.15rem}
@@ -106,18 +106,19 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--white);color:va
   height: 30px;
   background: linear-gradient(135deg, #ff385c, #e11d48);
   border-radius: 50% 50% 50% 0;
-  transform: rotate(-45deg) translate(-50%, -50%);
+  transform-origin: 50% 100%;
+  transform: translate(-50%, -100%) rotate(-45deg);
   box-shadow: 0 6px 14px rgba(255,56,92,0.4);
   animation: pinFloat 3s ease-in-out infinite;
 }
 
-.mumbai { top: 59%; left: 22%; }
-.goa { top: 68%; left: 32%; }
+.mumbai { top: 58.5%; left: 28%; }
+.goa { top: 68%; left: 33%; }
 .bangalore { top: 76%; left: 31%; }
 .delhi { top: 27%; left: 36%; }
-.pune { top: 60%; left: 28%; }
-.hyderabad { top: 63%; left: 41%; }
-.jaipur { top: 31%; left: 33%; }
+.pune { top: 60%; left: 29%; }
+.hyderabad { top: 63%; left: 41.5%; }
+.jaipur { top: 31%; left: 33.5%; }
 .bhopal { top: 44%; left: 38%; }
 
 
@@ -329,6 +330,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--white);color:va
 
 /* FOOTER */
 footer{background:var(--hof);color:white;padding:60px 60px 26px}
+.footer-brand .logo-text{color:white}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:44px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:26px}
 .footer-brand p{font-size:.83rem;color:rgba(255,255,255,.4);line-height:1.75;margin:14px 0 22px;max-width:270px}
 .footer-socials{display:flex;gap:10px}
@@ -381,20 +383,55 @@ footer{background:var(--hof);color:white;padding:60px 60px 26px}
   .footer-grid{grid-template-columns:1fr 1fr;gap:30px}
 }
 @media(max-width:768px){
-  .navbar{padding:0 20px}
-  .nav-center,.nav-phone{display:none}
+  .navbar{padding:8px 16px;gap:10px;min-height:64px;height:auto}
+  .nav-center{display:none}
+  .nav-right{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px;min-width:0}
+  .nav-phone{display:flex;flex:0 1 auto;min-width:0;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 14px;font-size:.82rem;line-height:1.2}
+  .nav-btn{display:inline-flex;flex:0 1 auto;min-width:0;padding:9px 16px;font-size:.82rem;line-height:1.2}
   .hamburger{display:flex}
-  .section,.earn-banner{padding:60px 20px}
-  .hero-left{padding:90px 20px 48px}
-  .hero-right{padding:36px 20px 60px}
-  .why-grid,.pkg-grid,.contact-grid{grid-template-columns:1fr}
+  .section,.earn-banner{padding:60px 18px}
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-left{padding:68px 18px 42px;max-width:720px;margin:0 auto}
+  .hero-right{padding:34px 18px 52px;max-width:720px;margin:0 auto}
+  .hero-sub{max-width:100%}
+  .hero-actions{width:100%}
+  .hero-actions .btn-primary,.hero-actions .btn-secondary{width:100%}
+  .why-grid,.pkg-grid,.contact-grid,.testi-grid{grid-template-columns:1fr}
   .pkg-card.featured{transform:none}
-  .testi-grid{grid-template-columns:1fr}
   .form-row2{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr}
-  footer{padding:44px 20px 20px}
+  footer{padding:44px 18px 20px}
   .stats-strip{display:none}
   .earn-banner::before,.earn-banner::after{display:none}
+  .faq-right{position:static}
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:10px}
+}
+@media(max-width:480px){
+  .navbar{padding:8px 12px;gap:10px;min-height:64px;height:auto}
+  .logo-text{font-size:1.05rem}
+  .logo-icon{width:32px;height:32px;font-size:1rem}
+  .nav-right{gap:8px;align-items:center;justify-content:flex-end;min-width:0}
+  .nav-phone{max-width:160px;padding:8px 10px;font-size:.8rem;line-height:1.2}
+  .nav-btn{padding:8px 12px;font-size:.8rem;line-height:1.2}
+  .hamburger span{width:18px}
+  .hero-left{padding:36px 16px 32px}
+  .hero-right{padding:24px 16px 38px}
+  .hero h1{font-size:1.9rem}
+  .hero-sub{font-size:.95rem}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn-primary,.hero-actions .btn-secondary{width:100%}
+  .calc-widget{max-width:380px;margin:0 auto;border-radius:16px}
+  .calc-head{padding:18px 20px}
+  .calc-body{padding:18px 20px}
+  .map-box{max-width:100%;margin:0;border-radius:12px}
+  .pin{width:20px;height:20px}
+  .pin::after{width:6px;height:6px;top:7px;left:8px}
+  .nights-badge{min-width:34px;padding:5px 8px}
+  .section{padding:44px 14px}
+  .footer-grid{grid-template-columns:1fr;gap:18px}
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:10px}
+  .fab-stack{right:16px;bottom:18px}
+  .mobile-menu{top:64px}
 }
 </style>
 </head>
@@ -444,35 +481,6 @@ footer{background:var(--hof);color:white;padding:60px 60px 26px}
       <a href="#why" class="btn-secondary">How It Works</a>
     </div>
   </div>
-
-  <!-- MAP SECTION -->
-<section class="section map-section">
-  <div class="map-header">
-    <div class="section-label">Our Presence</div>
-    <h2 class="section-title">
-      Active Across India's Top Rental Markets
-    </h2>
-    <p class="section-sub">
-      Our revenue estimates are powered by real data from properties we manage
-      across multiple cities in India.
-    </p>
-  </div>
-
-  <div class="map-box">
-    <img src="https://imgs.search.brave.com/HI9ahGt7eLMlY39TWh62_zHH25E2ReOaDWTr6hjNNyY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wMTIv/MDY2LzA2OC9zbWFs/bC9pbmRpYS1jb3Vu/dHJ5LXN0YXRlcy1v/dXRsaW5lLW1hcC1p/c29sYXRlZC1pbGx1/c3RyYXRpb24tdHJh/dmVsLWN1bHR1cmUt/YmFja2dyb3VuZC12/ZWN0b3IuanBn" alt="India Coverage Map">
-
-    <!-- pins -->
-    <div class="pin mumbai"></div>
-    <div class="pin goa"></div>
-    <div class="pin bangalore"></div>
-    <div class="pin delhi"></div>
-    <div class="pin pune"></div>
-    <div class="pin hyderabad"></div>
-    <div class="pin jaipur"></div>
-    <div class="pin bhopal"></div>
-  </div>
-</section>
-</div>
   <!-- CALCULATOR -->
   <div class="hero-right">
     <div class="calc-widget">
@@ -530,7 +538,34 @@ footer{background:var(--hof);color:white;padding:60px 60px 26px}
       </div>
     </div>
   </div>
+</div>
+<!-- MAP SECTION -->
+<section class="section map-section">
+  <div class="map-header">
+    <div class="section-label">Our Presence</div>
+    <h2 class="section-title">
+      Active Across India's Top Rental Markets
+    </h2>
+    <p class="section-sub">
+      Our revenue estimates are powered by real data from properties we manage
+      across multiple cities in India.
+    </p>
+  </div>
 
+  <div class="map-box">
+    <img src="https://imgs.search.brave.com/HI9ahGt7eLMlY39TWh62_zHH25E2ReOaDWTr6hjNNyY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wMTIv/MDY2LzA2OC9zbWFs/bC9pbmRpYS1jb3Vu/dHJ5LXN0YXRlcy1v/dXRsaW5lLW1hcC1p/c29sYXRlZC1pbGx1/c3RyYXRpb24tdHJh/dmVsLWN1bHR1cmUt/YmFja2dyb3VuZC12/ZWN0b3IuanBn" alt="India Coverage Map">
+
+    <!-- pins -->
+    <div class="pin mumbai"></div>
+    <div class="pin goa"></div>
+    <div class="pin bangalore"></div>
+    <div class="pin delhi"></div>
+    <div class="pin pune"></div>
+    <div class="pin hyderabad"></div>
+    <div class="pin jaipur"></div>
+    <div class="pin bhopal"></div>
+  </div>
+</section>
 
 <!-- STATS TICKER -->
 <div class="stats-strip">
