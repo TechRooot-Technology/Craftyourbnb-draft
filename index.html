@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StayPro – Airbnb Property Management India</title>
+<title>CraftyourBNB – Airbnb Property Management India</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -32,7 +32,22 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--white);color:va
 .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;min-height:72px;height:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 48px;background:rgba(255,255,255,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--arches);transition:box-shadow .3s}
 .navbar.scrolled{box-shadow:var(--shadow-sm)}
 .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo-icon{width:36px;height:36px;background:var(--rausch);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.15rem}
+.logo-icon{
+    width:36px;
+    height:36px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden; /* keeps image inside rounded corners */
+    flex-shrink:0;
+}
+.logo-icon img{
+    width:100%;
+    height:100%;
+    object-fit:contain; /* shows entire logo */
+    display:block;
+}
 .logo-text{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--hof);letter-spacing:-0.5px}
 .logo-text span{color:var(--rausch)}
 .nav-center{display:flex;gap:4px}
@@ -440,8 +455,8 @@ footer{background:var(--hof);color:white;padding:60px 60px 26px}
 <!-- NAVBAR -->
 <nav class="navbar" id="navbar">
   <a href="#home" class="nav-logo">
-    <div class="logo-icon">🏠</div>
-    <span class="logo-text">Stay<span>Pro</span></span>
+    <div class="logo-icon"><img src="logo_small.png" alt="Logo"></div>
+    <span class="logo-text">Craftyour<span>BNB</span></span>
   </a>
   <nav class="nav-center">
     <a href="#home">Home</a>
@@ -593,7 +608,7 @@ footer{background:var(--hof);color:white;padding:60px 60px 26px}
 <!-- WHY US -->
 <section class="section" id="why">
   <div>
-    <div class="section-label">Why Choose StayPro</div>
+    <div class="section-label">Why Choose CraftyourBNB</div>
     <h2 class="section-title">Your Airbnb Letting Agency<br>That Actually Delivers Results</h2>
     <p class="section-sub">We take a comprehensive approach ensuring your property stands out, stays well-maintained, and delivers top-tier guest satisfaction — all without any involvement from you.</p>
   </div>
@@ -724,7 +739,7 @@ footer{background:var(--hof);color:white;padding:60px 60px 26px}
   <div>
     <div class="section-label">FAQ</div>
     <h2 class="section-title">Everything You Need to Know</h2>
-    <p class="section-sub">Common questions from property owners before joining StayPro.</p>
+    <p class="section-sub">Common questions from property owners before joining CraftyourBNB.</p>
   </div>
   <div class="faq-layout">
     <div class="faq-list">
@@ -741,7 +756,7 @@ footer{background:var(--hof);color:white;padding:60px 60px 26px}
       <div class="contact-links">
         <a href="tel:+919876543210" class="clink"><div class="clink-icon ci-r">📞</div><div><div class="clink-lbl">Call Us Directly</div><div class="clink-val">+91 98765 43210</div></div></a>
         <a href="https://wa.me/919876543210" class="clink"><div class="clink-icon ci-g">💬</div><div><div class="clink-lbl">WhatsApp Us</div><div class="clink-val">Chat Instantly</div></div></a>
-        <a href="mailto:hello@staypro.in" class="clink"><div class="clink-icon ci-b">✉️</div><div><div class="clink-lbl">Email Us</div><div class="clink-val">hello@staypro.in</div></div></a>
+        <a href="mailto:hello@craftyourbnb.com" class="clink"><div class="clink-icon ci-b">✉️</div><div><div class="clink-lbl">Email Us</div><div class="clink-val">hello@craftyourbnb.com</div></div></a>
       </div>
       <a href="#contact" class="btn-primary" style="width:100%;justify-content:center">Get Free Consultation →</a>
     </div>
@@ -761,7 +776,7 @@ footer{background:var(--hof);color:white;padding:60px 60px 26px}
       <div class="contact-left-info">
         <div class="info-row"><div class="info-icon">📍</div><div><div class="info-lbl">Serving Cities</div><div class="info-val">Mumbai · Goa · Bangalore · Delhi NCR · Pune · Hyderabad · Jaipur</div></div></div>
         <div class="info-row"><div class="info-icon">📞</div><div><div class="info-lbl">Phone</div><div class="info-val">+91 98765 43210</div></div></div>
-        <div class="info-row"><div class="info-icon">✉️</div><div><div class="info-lbl">Email</div><div class="info-val">hello@staypro.in</div></div></div>
+        <div class="info-row"><div class="info-icon">✉️</div><div><div class="info-lbl">Email</div><div class="info-val">hello@craftyourbnb.com</div></div></div>
       </div>
     </div>
     <div class="contact-form reveal">
@@ -789,7 +804,7 @@ footer{background:var(--hof);color:white;padding:60px 60px 26px}
 <!-- EARN BANNER -->
 <section class="earn-banner">
   <h2>Ready to Earn More From<br>Your Property — Hands Free?</h2>
-  <p>Join 50+ property owners across India earning passive income through StayPro's fully managed Airbnb service. Your first booking in 3 days — guaranteed.</p>
+  <p>Join 50+ property owners across India earning passive income through CraftyourBNB's fully managed Airbnb service. Your first booking in 3 days — guaranteed.</p>
   <div class="earn-actions">
     <a href="#contact" class="btn-white">📩 Get Free Quote</a>
     <a href="tel:+919876543210" class="btn-out-white">📞 Call Now</a>
@@ -842,7 +857,7 @@ footer{background:var(--hof);color:white;padding:60px 60px 26px}
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2024 StayPro Property Management. All rights reserved.</span>
+    <span>© 2024 CraftyourBNB Property Management. All rights reserved.</span>
     <div style="display:flex;gap:20px"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
   </div>
 </footer>
